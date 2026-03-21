@@ -1,0 +1,4 @@
+## 2026-03-21 - [Added CSP Security Header]
+**Vulnerability:** The application was lacking a Content Security Policy (CSP) header in `index.html`. This omission made the application more susceptible to Cross-Site Scripting (XSS) and data injection attacks, as there were no restrictions on the domains from which resources could be loaded.
+**Learning:** The legacy p5.js library and some inline scripts required a less strict CSP policy (`'unsafe-inline'` and `'unsafe-eval'`) to function correctly without breaking the application's core rendering capabilities.
+**Prevention:** Always include a baseline Content Security Policy (CSP) header in new web projects. Gradually tighten the policy as the application's reliance on inline scripts and `eval` is reduced or refactored.

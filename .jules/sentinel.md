@@ -1,0 +1,4 @@
+## 2024-05-24 - [Add Content Security Policy (CSP)]
+**Vulnerability:** No Content Security Policy (CSP) headers or tags were present, making the application vulnerable to Cross-Site Scripting (XSS) if any input vectors were introduced.
+**Learning:** Even static client-side applications (like this p5.js simulation) benefit from defense-in-depth measures like CSP to restrict where scripts, styles, and images can load from. Testing CSP requires serving the app locally and checking the console for violations to ensure functionality (like p5.js inline styles/evals) isn't inadvertently broken.
+**Prevention:** Implement a basic restrictive CSP early in project setup and refine it as third-party dependencies or external resources are added.

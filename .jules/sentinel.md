@@ -1,0 +1,4 @@
+## 2026-04-09 - Content Security Policy (CSP) with p5.js
+**Vulnerability:** Missing Content Security Policy (CSP) leaving the application vulnerable to basic Cross-Site Scripting (XSS) attacks.
+**Learning:** Adding a restrictive CSP is generally a good practice, but this static simulation relies heavily on the `p5.js` library which requires `unsafe-inline` and `unsafe-eval` for scripts, as well as `unsafe-inline` for styles to function correctly. A standard strict CSP completely breaks the application.
+**Prevention:** When applying CSP to applications using legacy or specific creative coding libraries like p5.js, ensure to test thoroughly. While not ideal, allowing `unsafe-inline` and `unsafe-eval` may be necessary. For this app, `default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;` provides baseline protection against external malicious scripts while maintaining functionality.

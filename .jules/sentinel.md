@@ -1,0 +1,4 @@
+## 2024-04-18 - [CSP Allowances for p5.js]
+**Vulnerability:** Missing Content Security Policy (CSP), allowing potential Cross-Site Scripting (XSS).
+**Learning:** When applying a CSP to legacy web applications using the p5.js library, it's necessary to allow 'unsafe-inline' for scripts and styles, and 'unsafe-eval' for scripts. This is required because p5.js dynamically creates styles and evaluates scripts, and a strict CSP without these directives breaks core library functionality. This teaches that security boundaries must sometimes flex to accommodate third-party library design patterns while still raising the overall defense baseline.
+**Prevention:** For future projects, ensure any legacy web application dependencies are audited to understand CSP implications before applying strict headers to prevent functionality breakage.

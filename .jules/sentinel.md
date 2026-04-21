@@ -1,0 +1,4 @@
+## 2026-04-21 - Added Content Security Policy (CSP)
+**Vulnerability:** The application previously lacked a Content Security Policy, making it susceptible to Cross-Site Scripting (XSS) attacks by allowing execution of malicious scripts and loading resources from untrusted origins.
+**Learning:** Due to the reliance on the p5.js library, which heavily utilizes inline scripts/styles and dynamic execution, a strict CSP could not be enforced without breaking the application. A less restrictive CSP including `'unsafe-inline'` and `'unsafe-eval'` had to be implemented to maintain functionality while providing baseline defense-in-depth security.
+**Prevention:** Always implement a baseline CSP in new web applications, starting with a strict policy and incrementally opening it up to support required libraries. Consider refactoring or using alternative libraries if they mandate overly permissive CSP configurations like `'unsafe-eval'`.

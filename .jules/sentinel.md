@@ -1,0 +1,4 @@
+## 2024-05-15 - p5.js CSP constraints
+**Vulnerability:** Missing Content-Security-Policy allowed potential execution of unauthorized scripts and inline styles, leading to XSS vulnerabilities.
+**Learning:** Due to the use of the p5.js library, any Content Security Policy (CSP) applied to the project must allow 'unsafe-inline' for styles and 'unsafe-eval'/'unsafe-inline' for scripts to prevent breaking core functionality. Stricter CSP policies will break rendering.
+**Prevention:** When creating or updating CSP for projects utilizing p5.js, ensure `script-src 'self' 'unsafe-eval' 'unsafe-inline'` and `style-src 'self' 'unsafe-inline'` are included as necessary exceptions while keeping other directives tight.

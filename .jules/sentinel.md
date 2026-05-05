@@ -1,0 +1,4 @@
+## 2024-03-01 - CSP Configuration for p5.js
+**Vulnerability:** Missing Content-Security-Policy (CSP) headers leaving the application vulnerable to Cross-Site Scripting (XSS).
+**Learning:** Adding a generic CSP header to applications utilizing p5.js breaks functionality. The p5.js library inherently relies on dynamic script evaluation and inline styles. Therefore, a strict CSP will cause the canvas to fail to render and throw CSP violation errors.
+**Prevention:** When applying CSP to applications using p5.js or similar libraries that require dynamic code execution and inline styling, it is crucial to explicitly allow `'unsafe-inline'` for both `script-src` and `style-src`, and `'unsafe-eval'` for `script-src` to ensure functionality while still providing a baseline level of protection against other attack vectors.

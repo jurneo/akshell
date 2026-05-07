@@ -1,0 +1,4 @@
+## 2024-05-17 - Adding Content Security Policy to p5.js Applications
+**Vulnerability:** Defense in depth missing against XSS (Content Security Policy) and character set sniffing.
+**Learning:** When adding CSP to static sites utilizing the `p5.js` library, strict script and style policies break core functionality due to dynamic script evaluation and inline styling done by the library itself. Allowing `'unsafe-inline'` for both `script-src` and `style-src`, as well as `'unsafe-eval'` for `script-src`, is required for basic functionality, though it weakens the protection.
+**Prevention:** Always implement baseline security headers like CSP and charset meta tags for static HTML files, ensuring they are configured to balance functionality with security based on the specific library requirements (like p5.js).
